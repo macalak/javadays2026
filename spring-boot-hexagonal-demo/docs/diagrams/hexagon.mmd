@@ -1,0 +1,6 @@
+graph TD
+  A[REST Controller] -->|inbound adapter| P1[PlaceOrderUseCase]
+  P1 --> S1[PlaceOrderService]
+  S1 --> D[Domain Model]
+  S1 -->|outbound port| P2[OrderRepositoryPort]
+  P2 -->|adapter| JPA[(Database)]
